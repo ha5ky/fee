@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>费用计算器</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+        }
+        .container {
+            width: 800px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .room-entry {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .room-entry input {
+            flex: 1;
+        }
+        .room-entry button {
+            width: auto;
+            padding: 5px 10px;
+            background-color: #dc3545;
+        }
+        .add-btn {
+            background-color: #28a745;
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            white-space: pre-wrap;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>费用计算器</h1>
+
+        <h2>电费</h2>
+        <div id="electric-rooms"></div>
+        <button class="add-btn" onclick="addRoom('electric')">添加电费房间</button>
+        <div class="form-group">
+            <label for="electricTotal">总电费</label>
+            <input type="number" id="electricTotal">
+        </div>
+
+        <h2>水费</h2>
+        <div id="water-rooms"></div>
+        <button class="add-btn" onclick="addRoom('water')">添加水费房间</button>
+        <div class="form-group">
+            <label for="waterTotal">总水费</label>
+            <input type="number" id="waterTotal">
+        </div>
+
+        <button onclick="calculate()">计算</button>
+        <h2>计算结果</h2>
+        <pre id="result"></pre>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
